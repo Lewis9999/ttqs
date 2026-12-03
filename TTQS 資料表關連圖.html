@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTQS 資料表關連圖</title>
+<style>
+:root{--bg:#fff;--card:#fff;--fg:#1f2937;--mut:#6b7280;--line:#e5e7eb}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--fg:#e5e7eb;--mut:#9ca3af;--line:#2d3540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.6}
+main{max-width:1400px;margin:0 auto;padding:24px 20px 56px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:var(--mut);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.key svg{vertical-align:middle;margin-right:4px}
+button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.wrap{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--card);max-height:84vh}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+svg#er{display:block;width:100%;height:auto;color:var(--fg);font-family:inherit}
+svg#er.full{width:1790px;max-width:none}
+svg#er text{fill:var(--fg)}
+svg#er .mut{fill:var(--mut)}
+svg#er .tag{fill:var(--mut);font-family:ui-monospace,Consolas,monospace}
+svg#er .tbl{fill:var(--card)}
+svg#er .lbl{fill:var(--mut);stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+h2{font-size:16px;margin:28px 0 6px}
+ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+li{margin:3px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--line);padding:1px 5px;border-radius:4px}
+</style></head>
+<body><main>
+<h1>TTQS 資料表關連圖</h1>
+<p class="sub">依《TTQS_Table規劃》（2026-09-16／09-17 版）繪製，涵蓋第 2～8 組；第 1 組 CMS 不畫，公司主檔僅作為外鍵終點。</p>
+<div class="bar"><span class="chip"><i style="background:#3b82f6"></i>組2 歷版條文</span><span class="chip"><i style="background:#10b981"></i>組3 評核案件</span><span class="chip"><i style="background:#a855f7"></i>組6 佐證 Mapping</span><span class="chip"><i style="background:#f59e0b"></i>組4 公司文件</span><span class="chip"><i style="background:#94a3b8"></i>組5 資料庫表單</span><span class="chip"><i style="background:#14b8a6"></i>組7 檔案</span><span class="chip"><i style="background:#64748b"></i>組8 待決</span><button id="zoom" type="button">切換為原尺寸（可捲動）</button></div>
+<div class="key">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M26,1 L34,5 L26,9 z" fill="currentColor"/></svg>實線箭頭：外鍵，由子表指向被參照的表</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 3"/><path d="M26,1 L34,5 L26,9 z" fill="currentColor"/></svg>虛線箭頭：規劃中或依名稱推測的關聯</span>
+<span><svg width="30" height="14"><rect x="1" y="1" width="28" height="12" rx="3" fill="none" stroke="currentColor" stroke-dasharray="4 3"/></svg>虛線框：欄位未定義或尚未定案的表</span>
+<span><b>PK</b> 主鍵　<b>PF</b> 主鍵兼外鍵　<b>FK</b> 外鍵</span>
+</div>
+<div class="wrap">
+<figure>
+<svg id="er" viewBox="0 0 1790 1248" role="img" aria-label="TTQS 資料表關連圖：條文版本到評核案件、佐證與公司文件的外鍵關係" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/></marker></defs>
+<polyline points="320,411 240,411" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="320,503 240,503" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="430,360 430,300" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="430,580 430,516" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="240,690 290,690 290,545 350,545 350,516" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="620,245 540,245" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="620,468 540,468" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="730,190 730,132" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="730,420 730,364" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="730,630 730,576" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="840,660 880,660 880,560 920,560" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1030,432 1030,500" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1030,690 1030,620" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1030,330 1030,272" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<polyline points="1030,170 1030,114" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<polyline points="1220,221 1140,221" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<polyline points="1140,780 1180,780 1180,930 1220,930" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1330,500 1330,442" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1330,680 1330,620" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1330,880 1330,818" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1330,1080 1330,1018" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1440,722 1520,722" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1440,1149 1520,1149" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<polyline points="1440,200 1765,200 1765,1180 1740,1180" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<polyline points="320,851 240,851" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" marker-end="url(#arr)"/>
+<g><title>TtqsPhase 評核構面（組2 歷版條文）</title>
+<rect class="tbl" x="20" y="360" width="220" height="102" rx="6" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M20,400 V366 Q20,360 26,360 H234 Q240,360 240,366 V400 Z" fill="#3b82f6" fill-opacity=".22"/>
+<line x1="20" y1="400" x2="240" y2="400" stroke="#3b82f6" stroke-width="1"/>
+<text x="30" y="377" font-size="13.5" font-weight="700">TtqsPhase</text>
+<text class="mut" x="30" y="393" font-size="11.5">評核構面</text>
+<text class="tag" x="30" y="415" font-size="10.5" font-weight="700">PK</text>
+<text x="58" y="415" font-size="12.5">PhaseCode</text>
+<text class="mut" x="30" y="433" font-size="12">NameZh</text>
+<text class="mut" x="30" y="451" font-size="12">P / D1 / D2 / R / O</text>
+</g>
+<g><title>IndicatorCategory 指標分類（組2 歷版條文）</title>
+<rect class="tbl" x="20" y="490" width="220" height="102" rx="6" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M20,530 V496 Q20,490 26,490 H234 Q240,490 240,496 V530 Z" fill="#3b82f6" fill-opacity=".22"/>
+<line x1="20" y1="530" x2="240" y2="530" stroke="#3b82f6" stroke-width="1"/>
+<text x="30" y="507" font-size="13.5" font-weight="700">IndicatorCategory</text>
+<text class="mut" x="30" y="523" font-size="11.5">指標分類</text>
+<text class="tag" x="30" y="545" font-size="10.5" font-weight="700">PK</text>
+<text x="58" y="545" font-size="12.5">CategoryCode</text>
+<text class="mut" x="30" y="563" font-size="12">NameZh</text>
+<text class="mut" x="30" y="581" font-size="12">00 / 01 / 02 / 03 / 04</text>
+</g>
+<g><title>IndicatorDescription 指標內涵說明（組8 待決）</title>
+<rect class="tbl" x="20" y="640" width="220" height="102" rx="6" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M20,680 V646 Q20,640 26,640 H234 Q240,640 240,646 V680 Z" fill="#64748b" fill-opacity=".22"/>
+<line x1="20" y1="680" x2="240" y2="680" stroke="#64748b" stroke-width="1"/>
+<text x="30" y="657" font-size="13.5" font-weight="700">IndicatorDescription</text>
+<text class="mut" x="30" y="673" font-size="11.5">指標內涵說明</text>
+<text class="tag" x="30" y="695" font-size="10.5" font-weight="700">PK</text>
+<text x="58" y="695" font-size="12.5">DescriptionId</text>
+<text class="tag" x="30" y="713" font-size="10.5" font-weight="400">FK</text>
+<text x="58" y="713" font-size="12.5">IndicatorId</text>
+<text class="mut" x="30" y="731" font-size="12">Content</text>
+</g>
+<g><title>TrainingAxis 人才培育軸線（組8 待決）</title>
+<rect class="tbl" x="20" y="800" width="220" height="102" rx="6" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M20,840 V806 Q20,800 26,800 H234 Q240,800 240,806 V840 Z" fill="#64748b" fill-opacity=".22"/>
+<line x1="20" y1="840" x2="240" y2="840" stroke="#64748b" stroke-width="1"/>
+<text x="30" y="817" font-size="13.5" font-weight="700">TrainingAxis</text>
+<text class="mut" x="30" y="833" font-size="11.5">人才培育軸線</text>
+<text class="tag" x="30" y="855" font-size="10.5" font-weight="700">PK</text>
+<text x="58" y="855" font-size="12.5">AxisId</text>
+<text class="mut" x="30" y="873" font-size="12">NameZh</text>
+<text class="mut" x="30" y="891" font-size="12">ColorHex / Goal</text>
+</g>
+<g><title>TtqsTemplate 評核類型版本（組2 歷版條文）</title>
+<rect class="tbl" x="320" y="180" width="220" height="120" rx="6" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M320,220 V186 Q320,180 326,180 H534 Q540,180 540,186 V220 Z" fill="#3b82f6" fill-opacity=".22"/>
+<line x1="320" y1="220" x2="540" y2="220" stroke="#3b82f6" stroke-width="1"/>
+<text x="330" y="197" font-size="13.5" font-weight="700">TtqsTemplate</text>
+<text class="mut" x="330" y="213" font-size="11.5">評核類型版本</text>
+<text class="tag" x="330" y="235" font-size="10.5" font-weight="700">PK</text>
+<text x="358" y="235" font-size="12.5">TemplateCode</text>
+<text class="tag" x="330" y="253" font-size="10.5" font-weight="700">PK</text>
+<text x="358" y="253" font-size="12.5">VersionYYYY</text>
+<text class="mut" x="330" y="271" font-size="12">EnableDate / DisableDate</text>
+<text class="mut" x="330" y="289" font-size="12">IsActive</text>
+</g>
+<g><title>TtqsIndicator 評核條文樹（組2 歷版條文）</title>
+<rect class="tbl" x="320" y="360" width="220" height="156" rx="6" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M320,400 V366 Q320,360 326,360 H534 Q540,360 540,366 V400 Z" fill="#3b82f6" fill-opacity=".22"/>
+<line x1="320" y1="400" x2="540" y2="400" stroke="#3b82f6" stroke-width="1"/>
+<text x="330" y="377" font-size="13.5" font-weight="700">TtqsIndicator</text>
+<text class="mut" x="330" y="393" font-size="11.5">評核條文樹</text>
+<text class="tag" x="330" y="415" font-size="10.5" font-weight="700">PK</text>
+<text x="358" y="415" font-size="12.5">IndicatorId (路徑碼)</text>
+<text class="tag" x="330" y="433" font-size="10.5" font-weight="400">FK</text>
+<text x="358" y="433" font-size="12.5">TemplateCode</text>
+<text class="tag" x="330" y="451" font-size="10.5" font-weight="400">FK</text>
+<text x="358" y="451" font-size="12.5">VersionYYYY</text>
+<text class="tag" x="330" y="469" font-size="10.5" font-weight="400">FK</text>
+<text x="358" y="469" font-size="12.5">PhaseCode</text>
+<text class="tag" x="330" y="487" font-size="10.5" font-weight="400">FK</text>
+<text x="358" y="487" font-size="12.5">CategoryCode</text>
+<text class="mut" x="330" y="505" font-size="12">NodeType 01/02/03</text>
+</g>
+<g><title>TtqsCriterion 評分準則（組2 歷版條文）</title>
+<rect class="tbl" x="320" y="580" width="220" height="102" rx="6" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M320,620 V586 Q320,580 326,580 H534 Q540,580 540,586 V620 Z" fill="#3b82f6" fill-opacity=".22"/>
+<line x1="320" y1="620" x2="540" y2="620" stroke="#3b82f6" stroke-width="1"/>
+<text x="330" y="597" font-size="13.5" font-weight="700">TtqsCriterion</text>
+<text class="mut" x="330" y="613" font-size="11.5">評分準則</text>
+<text class="tag" x="330" y="635" font-size="10.5" font-weight="700">PF</text>
+<text x="358" y="635" font-size="12.5">IndicatorId</text>
+<text class="tag" x="330" y="653" font-size="10.5" font-weight="700">PK</text>
+<text x="358" y="653" font-size="12.5">CriterionCode</text>
+<text class="mut" x="330" y="671" font-size="12">ScoreValue / Content</text>
+</g>
+<g><title>Course 歷年課程（組8 待決）</title>
+<rect class="tbl" x="320" y="800" width="220" height="138" rx="6" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M320,840 V806 Q320,800 326,800 H534 Q540,800 540,806 V840 Z" fill="#64748b" fill-opacity=".22"/>
+<line x1="320" y1="840" x2="540" y2="840" stroke="#64748b" stroke-width="1"/>
+<text x="330" y="817" font-size="13.5" font-weight="700">Course</text>
+<text class="mut" x="330" y="833" font-size="11.5">歷年課程</text>
+<text class="tag" x="330" y="855" font-size="10.5" font-weight="700">PK</text>
+<text x="358" y="855" font-size="12.5">CourseId</text>
+<text class="tag" x="330" y="873" font-size="10.5" font-weight="400">FK</text>
+<text x="358" y="873" font-size="12.5">AxisId</text>
+<text class="mut" x="330" y="891" font-size="12">Year / CourseCode</text>
+<text class="mut" x="330" y="909" font-size="12">DeliveryType</text>
+<text class="mut" x="330" y="927" font-size="12">無公司歸屬</text>
+</g>
+<g><title>Organization 公司主檔（欄位未定義）（組1 公司）</title>
+<rect class="tbl" x="620" y="30" width="220" height="102" rx="6" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M620,70 V36 Q620,30 626,30 H834 Q840,30 840,36 V70 Z" fill="#94a3b8" fill-opacity=".22"/>
+<line x1="620" y1="70" x2="840" y2="70" stroke="#94a3b8" stroke-width="1"/>
+<text x="630" y="47" font-size="13.5" font-weight="700">Organization</text>
+<text class="mut" x="630" y="63" font-size="11.5">公司主檔（欄位未定義）</text>
+<text class="mut" x="630" y="85" font-size="12">欄位尚未定義</text>
+<text class="tag" x="630" y="103" font-size="10.5" font-weight="700">PK</text>
+<text x="658" y="103" font-size="12.5">OrganizationCode (規劃)</text>
+<text class="mut" x="630" y="121" font-size="12">各表 Org 欄位皆 FK 至此</text>
+</g>
+<g><title>TtqsAssessment 評核案件（組3 評核案件）</title>
+<rect class="tbl" x="620" y="190" width="220" height="174" rx="6" stroke="#10b981" stroke-width="1.6"/>
+<path d="M620,230 V196 Q620,190 626,190 H834 Q840,190 840,196 V230 Z" fill="#10b981" fill-opacity=".22"/>
+<line x1="620" y1="230" x2="840" y2="230" stroke="#10b981" stroke-width="1"/>
+<text x="630" y="207" font-size="13.5" font-weight="700">TtqsAssessment</text>
+<text class="mut" x="630" y="223" font-size="11.5">評核案件</text>
+<text class="tag" x="630" y="245" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="245" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="630" y="263" font-size="10.5" font-weight="700">PK</text>
+<text x="658" y="263" font-size="12.5">AssessmentCode</text>
+<text class="tag" x="630" y="281" font-size="10.5" font-weight="400">FK</text>
+<text x="658" y="281" font-size="12.5">TemplateCode</text>
+<text class="tag" x="630" y="299" font-size="10.5" font-weight="400">FK</text>
+<text x="658" y="299" font-size="12.5">VersionYYYY</text>
+<text class="mut" x="630" y="317" font-size="12">AssessmentYear</text>
+<text class="mut" x="630" y="335" font-size="12">RoundCode</text>
+<text class="mut" x="630" y="353" font-size="12">Status 01~04</text>
+</g>
+<g><title>AssessmentIndicator 案件指標執行情形（組3 評核案件）</title>
+<rect class="tbl" x="620" y="420" width="220" height="156" rx="6" stroke="#10b981" stroke-width="1.6"/>
+<path d="M620,460 V426 Q620,420 626,420 H834 Q840,420 840,426 V460 Z" fill="#10b981" fill-opacity=".22"/>
+<line x1="620" y1="460" x2="840" y2="460" stroke="#10b981" stroke-width="1"/>
+<text x="630" y="437" font-size="13.5" font-weight="700">AssessmentIndicator</text>
+<text class="mut" x="630" y="453" font-size="11.5">案件指標執行情形</text>
+<text class="tag" x="630" y="475" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="475" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="630" y="493" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="493" font-size="12.5">AssessmentCode</text>
+<text class="tag" x="630" y="511" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="511" font-size="12.5">IndicatorId</text>
+<text class="tag" x="630" y="529" font-size="10.5" font-weight="400">FK</text>
+<text x="658" y="529" font-size="12.5">TemplateCode</text>
+<text class="tag" x="630" y="547" font-size="10.5" font-weight="400">FK</text>
+<text x="658" y="547" font-size="12.5">VersionYYYY</text>
+<text class="mut" x="630" y="565" font-size="12">PreparationStatus</text>
+</g>
+<g><title>AssessmentEvidenceMap 案件條文佐證對應（組6 佐證 Mapping）</title>
+<rect class="tbl" x="620" y="630" width="220" height="156" rx="6" stroke="#a855f7" stroke-width="1.6"/>
+<path d="M620,670 V636 Q620,630 626,630 H834 Q840,630 840,636 V670 Z" fill="#a855f7" fill-opacity=".22"/>
+<line x1="620" y1="670" x2="840" y2="670" stroke="#a855f7" stroke-width="1"/>
+<text x="630" y="647" font-size="13.5" font-weight="700">AssessmentEvidenceMap</text>
+<text class="mut" x="630" y="663" font-size="11.5">案件條文佐證對應</text>
+<text class="tag" x="630" y="685" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="685" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="630" y="703" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="703" font-size="12.5">AssessmentCode</text>
+<text class="tag" x="630" y="721" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="721" font-size="12.5">IndicatorId</text>
+<text class="tag" x="630" y="739" font-size="10.5" font-weight="700">PF</text>
+<text x="658" y="739" font-size="12.5">EvidenceCode</text>
+<text class="mut" x="630" y="757" font-size="12">UsageDescription</text>
+<text class="mut" x="630" y="775" font-size="12">PageRef / GroupLabel</text>
+</g>
+<g><title>FormDefinition 表單定義（未定義）（組5 資料庫表單）</title>
+<rect class="tbl" x="920" y="30" width="220" height="84" rx="6" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M920,70 V36 Q920,30 926,30 H1134 Q1140,30 1140,36 V70 Z" fill="#94a3b8" fill-opacity=".22"/>
+<line x1="920" y1="70" x2="1140" y2="70" stroke="#94a3b8" stroke-width="1"/>
+<text x="930" y="47" font-size="13.5" font-weight="700">FormDefinition</text>
+<text class="mut" x="930" y="63" font-size="11.5">表單定義（未定義）</text>
+<text class="mut" x="930" y="85" font-size="12">欄位尚未定義</text>
+<text class="mut" x="930" y="103" font-size="12"></text>
+</g>
+<g><title>FormRecord 表單紀錄（未定義）（組5 資料庫表單）</title>
+<rect class="tbl" x="920" y="170" width="220" height="102" rx="6" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M920,210 V176 Q920,170 926,170 H1134 Q1140,170 1140,176 V210 Z" fill="#94a3b8" fill-opacity=".22"/>
+<line x1="920" y1="210" x2="1140" y2="210" stroke="#94a3b8" stroke-width="1"/>
+<text x="930" y="187" font-size="13.5" font-weight="700">FormRecord</text>
+<text class="mut" x="930" y="203" font-size="11.5">表單紀錄（未定義）</text>
+<text class="mut" x="930" y="225" font-size="12">欄位尚未定義</text>
+<text class="mut" x="930" y="243" font-size="12">需 Org + FormRecordCode</text>
+<text class="mut" x="930" y="261" font-size="12">需完成鎖定機制</text>
+</g>
+<g><title>EvidenceFormSource 佐證表單來源（組6 佐證 Mapping）</title>
+<rect class="tbl" x="920" y="330" width="220" height="102" rx="6" stroke="#a855f7" stroke-width="1.6"/>
+<path d="M920,370 V336 Q920,330 926,330 H1134 Q1140,330 1140,336 V370 Z" fill="#a855f7" fill-opacity=".22"/>
+<line x1="920" y1="370" x2="1140" y2="370" stroke="#a855f7" stroke-width="1"/>
+<text x="930" y="347" font-size="13.5" font-weight="700">EvidenceFormSource</text>
+<text class="mut" x="930" y="363" font-size="11.5">佐證表單來源</text>
+<text class="tag" x="930" y="385" font-size="10.5" font-weight="700">PF</text>
+<text x="958" y="385" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="930" y="403" font-size="10.5" font-weight="700">PF</text>
+<text x="958" y="403" font-size="12.5">EvidenceCode</text>
+<text class="tag" x="930" y="421" font-size="10.5" font-weight="400">FK</text>
+<text x="958" y="421" font-size="12.5">FormRecordCode (規劃)</text>
+</g>
+<g><title>Evidence 佐證項目（組6 佐證 Mapping）</title>
+<rect class="tbl" x="920" y="500" width="220" height="120" rx="6" stroke="#a855f7" stroke-width="1.6"/>
+<path d="M920,540 V506 Q920,500 926,500 H1134 Q1140,500 1140,506 V540 Z" fill="#a855f7" fill-opacity=".22"/>
+<line x1="920" y1="540" x2="1140" y2="540" stroke="#a855f7" stroke-width="1"/>
+<text x="930" y="517" font-size="13.5" font-weight="700">Evidence</text>
+<text class="mut" x="930" y="533" font-size="11.5">佐證項目</text>
+<text class="tag" x="930" y="555" font-size="10.5" font-weight="700">PF</text>
+<text x="958" y="555" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="930" y="573" font-size="10.5" font-weight="700">PK</text>
+<text x="958" y="573" font-size="12.5">EvidenceCode</text>
+<text class="mut" x="930" y="591" font-size="12">SourceType 01/02</text>
+<text class="mut" x="930" y="609" font-size="12">IsActive</text>
+</g>
+<g><title>EvidenceDocumentSource 佐證文件來源（組6 佐證 Mapping）</title>
+<rect class="tbl" x="920" y="690" width="220" height="120" rx="6" stroke="#a855f7" stroke-width="1.6"/>
+<path d="M920,730 V696 Q920,690 926,690 H1134 Q1140,690 1140,696 V730 Z" fill="#a855f7" fill-opacity=".22"/>
+<line x1="920" y1="730" x2="1140" y2="730" stroke="#a855f7" stroke-width="1"/>
+<text x="930" y="707" font-size="13.5" font-weight="700">EvidenceDocumentSource</text>
+<text class="mut" x="930" y="723" font-size="11.5">佐證文件來源</text>
+<text class="tag" x="930" y="745" font-size="10.5" font-weight="700">PF</text>
+<text x="958" y="745" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="930" y="763" font-size="10.5" font-weight="700">PF</text>
+<text x="958" y="763" font-size="12.5">EvidenceCode</text>
+<text class="tag" x="930" y="781" font-size="10.5" font-weight="400">FK</text>
+<text x="958" y="781" font-size="12.5">DocumentCode</text>
+<text class="tag" x="930" y="799" font-size="10.5" font-weight="400">FK</text>
+<text x="958" y="799" font-size="12.5">DocumentVersionCode</text>
+</g>
+<g><title>FormRecordFile 表單附件（未定義）（組5 資料庫表單）</title>
+<rect class="tbl" x="1220" y="170" width="220" height="102" rx="6" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M1220,210 V176 Q1220,170 1226,170 H1434 Q1440,170 1440,176 V210 Z" fill="#94a3b8" fill-opacity=".22"/>
+<line x1="1220" y1="210" x2="1440" y2="210" stroke="#94a3b8" stroke-width="1"/>
+<text x="1230" y="187" font-size="13.5" font-weight="700">FormRecordFile</text>
+<text class="mut" x="1230" y="203" font-size="11.5">表單附件（未定義）</text>
+<text class="mut" x="1230" y="225" font-size="12">欄位尚未定義</text>
+<text class="mut" x="1230" y="243" font-size="12">規劃：FK→FormRecord</text>
+<text class="mut" x="1230" y="261" font-size="12">規劃：FK→FileAsset</text>
+</g>
+<g><title>DocumentSystem 公司文件管理體系（組4 公司文件）</title>
+<rect class="tbl" x="1220" y="340" width="220" height="102" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1220,380 V346 Q1220,340 1226,340 H1434 Q1440,340 1440,346 V380 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1220" y1="380" x2="1440" y2="380" stroke="#f59e0b" stroke-width="1"/>
+<text x="1230" y="357" font-size="13.5" font-weight="700">DocumentSystem</text>
+<text class="mut" x="1230" y="373" font-size="11.5">公司文件管理體系</text>
+<text class="tag" x="1230" y="395" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="395" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="1230" y="413" font-size="10.5" font-weight="700">PK</text>
+<text x="1258" y="413" font-size="12.5">SystemCode</text>
+<text class="mut" x="1230" y="431" font-size="12">SystemName</text>
+</g>
+<g><title>DocumentFolder 文件目錄（組4 公司文件）</title>
+<rect class="tbl" x="1220" y="500" width="220" height="120" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1220,540 V506 Q1220,500 1226,500 H1434 Q1440,500 1440,506 V540 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1220" y1="540" x2="1440" y2="540" stroke="#f59e0b" stroke-width="1"/>
+<text x="1230" y="517" font-size="13.5" font-weight="700">DocumentFolder</text>
+<text class="mut" x="1230" y="533" font-size="11.5">文件目錄</text>
+<text class="tag" x="1230" y="555" font-size="10.5" font-weight="700">PK</text>
+<text x="1258" y="555" font-size="12.5">FolderID (GUID)</text>
+<text class="tag" x="1230" y="573" font-size="10.5" font-weight="400">FK</text>
+<text x="1258" y="573" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="1230" y="591" font-size="10.5" font-weight="400">FK</text>
+<text x="1258" y="591" font-size="12.5">SystemCode</text>
+<text class="mut" x="1230" y="609" font-size="12">FolderCode (UNIQUE)</text>
+</g>
+<g><title>Document 文件主檔（組4 公司文件）</title>
+<rect class="tbl" x="1220" y="680" width="220" height="138" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1220,720 V686 Q1220,680 1226,680 H1434 Q1440,680 1440,686 V720 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1220" y1="720" x2="1440" y2="720" stroke="#f59e0b" stroke-width="1"/>
+<text x="1230" y="697" font-size="13.5" font-weight="700">Document</text>
+<text class="mut" x="1230" y="713" font-size="11.5">文件主檔</text>
+<text class="tag" x="1230" y="735" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="735" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="1230" y="753" font-size="10.5" font-weight="700">PK</text>
+<text x="1258" y="753" font-size="12.5">DocumentCode</text>
+<text class="tag" x="1230" y="771" font-size="10.5" font-weight="400">FK</text>
+<text x="1258" y="771" font-size="12.5">FolderID</text>
+<text class="tag" x="1230" y="789" font-size="10.5" font-weight="400">FK</text>
+<text x="1258" y="789" font-size="12.5">LevelCode</text>
+<text class="mut" x="1230" y="807" font-size="12">DocumentKind 01~03</text>
+</g>
+<g><title>DocumentVersion 文件修訂版本（組4 公司文件）</title>
+<rect class="tbl" x="1220" y="880" width="220" height="138" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1220,920 V886 Q1220,880 1226,880 H1434 Q1440,880 1440,886 V920 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1220" y1="920" x2="1440" y2="920" stroke="#f59e0b" stroke-width="1"/>
+<text x="1230" y="897" font-size="13.5" font-weight="700">DocumentVersion</text>
+<text class="mut" x="1230" y="913" font-size="11.5">文件修訂版本</text>
+<text class="tag" x="1230" y="935" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="935" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="1230" y="953" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="953" font-size="12.5">DocumentCode</text>
+<text class="tag" x="1230" y="971" font-size="10.5" font-weight="700">PK</text>
+<text x="1258" y="971" font-size="12.5">DocumentVersionCode</text>
+<text class="mut" x="1230" y="989" font-size="12">Status</text>
+<text class="mut" x="1230" y="1007" font-size="12">Availability 01~04</text>
+</g>
+<g><title>DocumentVersionFile 文件版本附件（組4 公司文件）</title>
+<rect class="tbl" x="1220" y="1080" width="220" height="138" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1220,1120 V1086 Q1220,1080 1226,1080 H1434 Q1440,1080 1440,1086 V1120 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1220" y1="1120" x2="1440" y2="1120" stroke="#f59e0b" stroke-width="1"/>
+<text x="1230" y="1097" font-size="13.5" font-weight="700">DocumentVersionFile</text>
+<text class="mut" x="1230" y="1113" font-size="11.5">文件版本附件</text>
+<text class="tag" x="1230" y="1135" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="1135" font-size="12.5">OrganizationCode</text>
+<text class="tag" x="1230" y="1153" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="1153" font-size="12.5">DocumentCode</text>
+<text class="tag" x="1230" y="1171" font-size="10.5" font-weight="700">PF</text>
+<text x="1258" y="1171" font-size="12.5">DocumentVersionCode</text>
+<text class="tag" x="1230" y="1189" font-size="10.5" font-weight="700">PK</text>
+<text x="1258" y="1189" font-size="12.5">AttachmentCode</text>
+<text class="tag" x="1230" y="1207" font-size="10.5" font-weight="400">FK</text>
+<text x="1258" y="1207" font-size="12.5">FileAssetId</text>
+</g>
+<g><title>DocumentLevel 文件階別（組4 公司文件）</title>
+<rect class="tbl" x="1520" y="680" width="220" height="84" rx="6" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M1520,720 V686 Q1520,680 1526,680 H1734 Q1740,680 1740,686 V720 Z" fill="#f59e0b" fill-opacity=".22"/>
+<line x1="1520" y1="720" x2="1740" y2="720" stroke="#f59e0b" stroke-width="1"/>
+<text x="1530" y="697" font-size="13.5" font-weight="700">DocumentLevel</text>
+<text class="mut" x="1530" y="713" font-size="11.5">文件階別</text>
+<text class="tag" x="1530" y="735" font-size="10.5" font-weight="700">PK</text>
+<text x="1558" y="735" font-size="12.5">LevelCode</text>
+<text class="mut" x="1530" y="753" font-size="12">LevelName 1~4</text>
+</g>
+<g><title>FileAsset 檔案資產（組7 檔案）</title>
+<rect class="tbl" x="1520" y="1080" width="220" height="138" rx="6" stroke="#14b8a6" stroke-width="1.6"/>
+<path d="M1520,1120 V1086 Q1520,1080 1526,1080 H1734 Q1740,1080 1740,1086 V1120 Z" fill="#14b8a6" fill-opacity=".22"/>
+<line x1="1520" y1="1120" x2="1740" y2="1120" stroke="#14b8a6" stroke-width="1"/>
+<text x="1530" y="1097" font-size="13.5" font-weight="700">FileAsset</text>
+<text class="mut" x="1530" y="1113" font-size="11.5">檔案資產</text>
+<text class="tag" x="1530" y="1135" font-size="10.5" font-weight="700">PK</text>
+<text x="1558" y="1135" font-size="12.5">FileAssetId</text>
+<text class="mut" x="1530" y="1153" font-size="12">OriginalFileName</text>
+<text class="mut" x="1530" y="1171" font-size="12">StoragePath / Checksum</text>
+<text class="mut" x="1530" y="1189" font-size="12">AccessLevel</text>
+<text class="mut" x="1530" y="1207" font-size="12">無公司歸屬 (待補)</text>
+</g>
+<text class="lbl" x="280" y="405" font-size="11.5" text-anchor="middle">構面</text>
+<text class="lbl" x="280" y="497" font-size="11.5" text-anchor="middle">分類</text>
+<text class="lbl" x="437" y="334" font-size="11.5" text-anchor="start">類型+版本</text>
+<text class="lbl" x="437" y="552" font-size="11.5" text-anchor="start">條文節點</text>
+<text class="lbl" x="296" y="539" font-size="11.5" text-anchor="start">條文節點</text>
+<text class="lbl" x="580" y="239" font-size="11.5" text-anchor="middle">類型+版本</text>
+<text class="lbl" x="580" y="462" font-size="11.5" text-anchor="middle">條文+版本</text>
+<text class="lbl" x="737" y="165" font-size="11.5" text-anchor="start">公司</text>
+<text class="lbl" x="737" y="396" font-size="11.5" text-anchor="start">案件</text>
+<text class="lbl" x="737" y="607" font-size="11.5" text-anchor="start">案件條文</text>
+<text class="lbl" x="884" y="640" font-size="11.5" text-anchor="start">佐證</text>
+<text class="lbl" x="1037" y="470" font-size="11.5" text-anchor="start">SourceType=02</text>
+<text class="lbl" x="1037" y="659" font-size="11.5" text-anchor="start">SourceType=01</text>
+<text class="lbl" x="1037" y="305" font-size="11.5" text-anchor="start">規劃 FK</text>
+<text class="lbl" x="1037" y="146" font-size="11.5" text-anchor="start">推測</text>
+<text class="lbl" x="1180" y="215" font-size="11.5" text-anchor="middle">推測</text>
+<text class="lbl" x="1160" y="774" font-size="11.5" text-anchor="middle">版本</text>
+<text class="lbl" x="1337" y="475" font-size="11.5" text-anchor="start">體系</text>
+<text class="lbl" x="1337" y="654" font-size="11.5" text-anchor="start">目錄</text>
+<text class="lbl" x="1337" y="853" font-size="11.5" text-anchor="start">文件</text>
+<text class="lbl" x="1337" y="1053" font-size="11.5" text-anchor="start">版本</text>
+<text class="lbl" x="1480" y="716" font-size="11.5" text-anchor="middle">階別</text>
+<text class="lbl" x="1480" y="1143" font-size="11.5" text-anchor="middle">檔案</text>
+<text class="lbl" x="1755" y="192" font-size="11.5" text-anchor="end">推測：表單附件 → 檔案</text>
+<text class="lbl" x="280" y="845" font-size="11.5" text-anchor="middle">AxisId</text>
+</svg>
+</figure>
+</div>
+<p style="font-size:13px;color:var(--mut);margin-top:8px">左側為條文與版本，中間為案件與佐證，右側為公司文件與檔案。滑鼠停在表上可看名稱與所屬組別。</p>
+
+<h2>圖中未畫出的關聯</h2>
+<ul>
+<li>所有含 <code>OrganizationCode</code> 的表（案件、佐證、文件各表）都外鍵到 <code>Organization</code>；圖中只畫 <code>TtqsAssessment</code> 代表，避免連線交錯。</li>
+<li><code>TtqsAssessment</code>、<code>AssessmentIndicator</code>、<code>TtqsIndicator</code> 的 <code>TemplateCode + VersionYYYY</code> 是一組複合外鍵，圖上畫成一條線。<code>AssessmentIndicator</code> 同時有兩組版本外鍵（案件、條文），這是版本一致性的保證。</li>
+<li><code>DocumentFolder → DocumentSystem</code>、<code>Document → DocumentFolder</code> 也是複合外鍵（公司＋體系／公司＋目錄識別碼）。</li>
+<li><code>TrainingCategory</code> 沒有外鍵，且已由 <code>DocumentFolder</code> 取代，未畫入。<code>Course</code> 在原規格另有與文件的多對多，但沒有橋接表。</li>
+</ul>
+
+<h2>圖上看得出的缺口</h2>
+<ul>
+<li><b>公司主檔未定義：</b>所有以 <code>OrganizationCode</code> 開頭的主鍵都無法建外鍵。</li>
+<li><b>表單三表未定義：</b><code>EvidenceFormSource</code> 的外鍵目前不能建置。</li>
+<li><b><code>FileAsset</code> 沒有公司歸屬：</b>附件與文件版本的同公司驗證不完整；<code>Course</code>、<code>TrainingAxis</code> 也沒有公司欄位。</li>
+<li><b>沒有計分資料表：</b>案件這一側只有準備狀態，沒有自評或外評得分。</li>
+</ul>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('zoom'), s=document.getElementById('er');
+  b.addEventListener('click',function(){
+    var f=s.classList.toggle('full');
+    b.textContent=f?'切換為符合寬度':'切換為原尺寸（可捲動）';
+  });
+})();
+</script>
+</body></html>
